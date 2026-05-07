@@ -1,19 +1,33 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Models;
 
-use App\Models\Campaign;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
-class CampaignController extends Controller
+class Campaign extends Model
 {
-    public function index()
-    {
-        // Fetch the 3 most recent active campaigns
-        $campaigns = Campaign::latest()->take(3)->get();
+    use HasFactory;
 
-        // Send campaigns data to the welcome view
-        return view('welcome', compact('campaigns'));
+    protected $fillable = [
+        'user_id', 
+        'organization_id', 
+        'title', 
+        'description', 
+        'goal_amount', 
+        'raised_amount', 
+        'status', 
+        'end_date', 
+        'image'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function organization()
+    {
+        return $this->belongsTo(Organization::class);
     }
 }
-
