@@ -1,25 +1,56 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+@extends('layouts.app-layout')
+
+@section('content')
+
+<div class="container-fluid bg-primary py-5 mb-5">
+    <div class="container">
+        <div class="col-12 text-center">
+            <h1 class="display-4 text-dark text-uppercase mb-3">Forgot Password</h1>
+        </div>
     </div>
+</div>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <div class="bg-light p-5 rounded" style="box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                <h3 class="text-secondary mb-1">Reset Password</h3>
+                <p class="text-muted mb-4">Enter your email and we'll send you a reset link.</p>
+                <hr class="mb-4">
 
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
+                @if(session('status'))
+                <div class="alert alert-success mb-4">{{ session('status') }}</div>
+                @endif
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                <form method="POST" action="{{ route('password.email') }}">
+                    @csrf
+                    @if($errors->any())
+                    <div class="alert alert-danger mb-4">
+                        <ul class="mb-0">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" name="email" value="{{ old('email') }}"
+                            class="form-control form-control-lg"
+                            placeholder="john@example.com" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary btn-lg py-3">
+                            <i class="fa fa-paper-plane me-2"></i> Send Reset Link
+                        </button>
+                    </div>
+                    <p class="text-center text-muted mb-0">
+                        <a href="{{ route('login') }}" class="text-primary">Back to Login</a>
+                    </p>
+                </form>
+            </div>
         </div>
+    </div>
+</div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@endsection

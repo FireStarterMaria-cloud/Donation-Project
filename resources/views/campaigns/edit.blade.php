@@ -9,7 +9,7 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb justify-content-center mb-0">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-dark">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('campaigns.index') }}" class="text-dark">Campaigns</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('campaigns.public') }}" class="text-dark">Campaigns</a></li>
                     <li class="breadcrumb-item text-secondary active">Edit</li>
                 </ol>
             </nav>
@@ -61,7 +61,7 @@
                         <button type="submit" class="btn btn-primary btn-lg px-4">
                             <i class="fa fa-save me-2"></i> Update
                         </button>
-                        <a href="{{ route('campaigns.index') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        <a href="{{ route('campaigns.public') }}" class="btn btn-outline-secondary btn-lg px-4">
                             Cancel
                         </a>
                     </div>

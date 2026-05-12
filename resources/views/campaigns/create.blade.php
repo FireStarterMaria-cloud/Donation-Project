@@ -9,7 +9,7 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb justify-content-center mb-0">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-dark">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('campaigns.index') }}" class="text-dark">Campaigns</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('campaigns.public') }}" class="text-dark">Campaigns</a></li>
                     <li class="breadcrumb-item text-secondary active">Add New</li>
                 </ol>
             </nav>
@@ -25,7 +25,7 @@
                 <p class="text-muted mb-4">Fill in the details below to create a campaign.</p>
                 <hr class="mb-4">
 
-                <form action="{{ route('campaigns.store') }}" method="POST">
+                <form action="{{ route('campaigns.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     @if($errors->any())
@@ -50,20 +50,26 @@
                             class="form-control" placeholder="Describe the campaign...">{{ old('description') }}</textarea>
                     </div>
 
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold">Goal Amount <span class="text-danger">*</span></label>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Target Amount <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
-                            <input type="number" name="goal_amount" value="{{ old('goal_amount') }}"
+                            <input type="number" name="target_amount" value="{{ old('target_amount') }}"
                                 class="form-control form-control-lg" placeholder="5000" required>
                         </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Campaign Image</label>
+                        <input type="file" name="image" accept="image/*"
+                            class="form-control form-control-lg">
                     </div>
 
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-primary btn-lg px-4">
                             <i class="fa fa-save me-2"></i> Save Campaign
                         </button>
-                        <a href="{{ route('campaigns.index') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        <a href="{{ route('campaigns.public') }}" class="btn btn-outline-secondary btn-lg px-4">
                             Cancel
                         </a>
                     </div>

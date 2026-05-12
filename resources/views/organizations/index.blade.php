@@ -43,7 +43,10 @@
                     <td class="p-3">{{ $org->email }}</td>
                     <td class="p-3">{{ $org->phone ?? '-' }}</td>
                     <td class="p-3">{{ $org->address ?? '-' }}</td>
-                    <td class="p-3">
+                    <td class="p-3"> 
+                         <a href="{{ route('organizations.show', $org->id) }}" class="btn btn-sm btn-info me-1">
+                                <i class="fa fa-eye"></i> Show
+                              </a>
                         <a href="{{ route('organizations.edit', $org->id) }}"
                             class="btn btn-sm btn-warning me-2">
                             <i class="fa fa-edit"></i> Edit

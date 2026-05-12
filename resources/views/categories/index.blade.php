@@ -42,6 +42,9 @@
                         <span class="badge bg-secondary">{{ $category->slug }}</span>
                     </td>
                     <td class="p-3">
+                        <a href="{{ route('categories.show', $category->id) }}" class="btn btn-sm btn-info me-1">
+                                <i class="fa fa-eye"></i> Show
+                                </a>
                         <a href="{{ route('categories.edit', $category->id) }}"
                             class="btn btn-sm btn-warning me-2">
                             <i class="fa fa-edit"></i> Edit

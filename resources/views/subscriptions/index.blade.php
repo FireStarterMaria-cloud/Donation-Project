@@ -50,6 +50,9 @@
                         <form action="{{ route('subscriptions.destroy', $sub->id) }}"
                             method="POST" class="d-inline">
                             @csrf
+                            <a href="{{ route('subscriptions.show', $sub->id) }}" class="btn btn-sm btn-info me-1">
+                                <i class="fa fa-eye"></i> Show
+                                    </a>
                             @method('DELETE')
                             <button type="submit"
                                 onclick="return confirm('Delete this subscription?')"

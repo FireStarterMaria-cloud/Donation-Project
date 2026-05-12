@@ -60,4 +60,9 @@ class OrganizationController extends Controller
         return redirect()->route('organizations.index')
             ->with('success', 'Organization deleted!');
     }
+    public function show($id)
+{
+    $organization = Organization::findOrFail($id);
+    return view('organizations.show', compact('organization'));
+}
 }

@@ -43,6 +43,11 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
         return view('categories.edit', compact('category'));
     }
+    public function show($id)
+{
+    $category = Category::findOrFail($id);
+    return view('categories.show', compact('category'));
+}
 
     // Update category
     public function update(Request $request, $id)

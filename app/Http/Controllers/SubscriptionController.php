@@ -50,4 +50,9 @@ class SubscriptionController extends Controller
         return redirect()->route('subscriptions.index')
             ->with('success', 'Subscription deleted!');
     }
+    public function show($id)
+{
+    $subscription = Subscription::with('campaign')->findOrFail($id);
+    return view('subscriptions.show', compact('subscription'));
+}
 }
